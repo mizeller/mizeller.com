@@ -18,7 +18,8 @@
 
 <script>
   import * as THREE from 'three';
-  import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
+  import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+  import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
   import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
   function initAvatarScene() {
@@ -53,11 +54,6 @@
     );
     camera.position.z = 5;
 
-    const directionalLight = new THREE.DirectionalLight('#ffffff', 1);
-    directionalLight.position.set(1, 1, 0);
-    scene.add(directionalLight);
-    scene.add(new THREE.AmbientLight('#ffffff', 0.5));
-
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.enableZoom = true;
@@ -83,22 +79,12 @@
 
     let avatar: THREE.Group | null = null;
 
-    const textureLoader = new THREE.TextureLoader();
-    const avatarTexture = textureLoader.load('/models/texture.png');
-    avatarTexture.colorSpace = THREE.SRGBColorSpace;
-    const avatarMaterial = new THREE.MeshBasicMaterial({
-      map: avatarTexture,
-    });
-
-    const objLoader = new OBJLoader();
-    objLoader.load(
-      '/models/michel.obj',
-      (object) => {
-        object.traverse((child) => {
-          if (child instanceof THREE.Mesh) {
-            child.material = avatarMaterial;
-          }
-        });
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+    gltfLoader.load(
+      '/models/michel.glb',
+      (gltf) => {
+        const object = gltf.scene;
         object.scale.set(0.02, 0.02, 0.02);
         object.position.set(0, -2.5, 0);
         scene.add(object);
@@ -145,8 +131,20 @@
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
       controls.dispose();
-      avatarTexture.dispose();
-      avatarMaterial.dispose();
+      avatar?.traverse((child) => {
+        if (child instanceof THREE.Mesh) {
+          child.geometry?.dispose();
+          const materials = Array.isArray(child.material)
+            ? child.material
+            : [child.material];
+          for (const mat of materials) {
+            if (mat && 'map' in mat && mat.map instanceof THREE.Texture) {
+              mat.map.dispose();
+            }
+            mat?.dispose();
+          }
+        }
+      });
       renderer.dispose();
     });
   }
