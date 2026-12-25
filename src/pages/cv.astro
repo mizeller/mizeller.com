@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="CV" wide>
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div>
+      <a href="/" class="text-sm text-[var(--muted)] no-underline hover:opacity-75">
+        ← back
+      </a>
+      <h1 class="text-[2.1rem] font-semibold leading-tight tracking-tight mt-2">
+        CV
+      </h1>
+    </div>
+    <div class="flex items-center gap-4 text-sm">
+      <a href="/assets/cv_mizeller.pdf" target="_blank" rel="noopener noreferrer">
+        Open PDF ↗
+      </a>
+      <a href="/assets/cv_mizeller.pdf" download="cv_mizeller.pdf">
+        Download PDF
+      </a>
+    </div>
+  </div>
+
+  <div class="w-full h-[82vh] min-h-[600px] rounded border border-[var(--border)] bg-white overflow-hidden">
+    <object
+      data="/assets/cv_mizeller.pdf"
+      type="application/pdf"
+      class="w-full h-full"
+    >
+      <div class="w-full h-full flex flex-col items-center justify-center gap-3 p-6 text-center text-[#121212]">
+        <p>Your browser can't display embedded PDFs inline.</p>
+        <a
+          href="/assets/cv_mizeller.pdf"
+          download="cv_mizeller.pdf"
+          class="font-medium"
+        >
+          Click here to download the PDF
+        </a>
+      </div>
+    </object>
+  </div>
+</BaseLayout>

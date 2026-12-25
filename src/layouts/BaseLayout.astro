@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  wide?: boolean;
+}
+
+const {
+  title = 'Home',
+  description = 'Michel Zeller — Software Engineer specializing in 3D computer vision and human-centric AI.',
+  wide = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://mizeller.com');
+const ogImageURL = new URL('/assets/nxt.png', Astro.site ?? 'https://mizeller.com');
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} - Michel Zeller</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Michel Zeller" />
+
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:site_name" content="Michel Zeller" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={`${title} - Michel Zeller`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+
+    <link rel="icon" href="/assets/nxt.png" sizes="32x32" />
+    <link rel="icon" href="/assets/nxt.png" sizes="192x192" />
+    <link rel="icon" href="/assets/nxt.ico" type="image/x-icon" />
+
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="f38e5e8c-a760-4c0a-814c-c1489633d62f"
+    ></script>
+
+    <script is:inline>
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <main
+      class:list={[
+        'w-full mx-auto px-6 py-8 sm:px-8 sm:py-10 flex-1',
+        wide ? 'max-w-[920px]' : 'max-w-[620px]',
+      ]}
+    >
+      <slot />
+    </main>
+    <footer
+      class:list={[
+        'w-full mx-auto px-6 pb-8 sm:px-8 text-xs text-[var(--muted)]',
+        wide ? 'max-w-[920px]' : 'max-w-[620px]',
+      ]}
+    >
+      <p>© {year} | Michel Zeller</p>
+    </footer>
+  </body>
+</html>

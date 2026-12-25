@@ -1,0 +1,30 @@
+<button
+  type="button"
+  id="toggleDarkMode"
+  aria-label="Toggle dark mode"
+  title="Toggle dark mode"
+  class="inline-flex items-center justify-center align-baseline ml-1.5 cursor-pointer bg-transparent border-0 p-1 rounded transition-opacity hover:opacity-55"
+>
+  <img
+    src="/assets/nxt.ico"
+    alt=""
+    width="16"
+    height="16"
+    class="block dark:hidden w-4 h-4 m-0"
+  />
+  <img
+    src="/assets/nxt_white.png"
+    alt=""
+    width="16"
+    height="16"
+    class="hidden dark:block w-4 h-4 m-0"
+  />
+</button>
+
+<script>
+  const toggleButton = document.getElementById('toggleDarkMode');
+  toggleButton?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('darkMode', String(isDark));
+  });
+</script>
