@@ -1,19 +1,30 @@
-<div
-  class="group relative w-full h-[300px] overflow-hidden my-2 select-none"
-  data-avatar-container
->
-  <canvas class="block w-full h-full" data-avatar-canvas></canvas>
+<div class="my-2">
   <div
-    data-avatar-status
-    class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-[var(--muted)] transition-opacity duration-300"
+    class="group relative w-full h-[300px] overflow-hidden select-none"
+    data-avatar-container
   >
-    Loading 3D avatar…
+    <canvas class="block w-full h-full" data-avatar-canvas></canvas>
+    <div
+      data-avatar-status
+      class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-[var(--muted)] transition-opacity duration-300"
+    >
+      Loading 3D avatar…
+    </div>
+    <div
+      class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded px-3 py-1 text-xs text-[var(--muted)] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+    >
+      Hold CTRL + Drag to orbit
+    </div>
   </div>
-  <div
-    class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded px-3 py-1 text-xs text-[var(--muted)] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-  >
-    Hold CTRL + Drag to orbit
-  </div>
+  <p class="mt-1 text-center text-xs text-[var(--muted)]">
+    Captured at the
+    <a
+      href="https://volumetric-capture.ait.ethz.ch/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-[var(--muted)] hover:text-[var(--text)]"
+    >ETH Zurich Volumetric Capture Lab</a>
+  </p>
 </div>
 
 <script>
