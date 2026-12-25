@@ -1,6 +1,6 @@
 # mizeller.com
 
-Personal landing page for Michel Zeller, built with [Astro](https://astro.build), Tailwind CSS, and Three.js, deployed as static assets on Cloudflare Workers.
+Personal landing page for Michel Zeller, built with [Astro](https://astro.build) and Tailwind CSS, deployed as static assets on Cloudflare Workers.
 
 ## Commands
 

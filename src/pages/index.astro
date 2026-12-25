@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import AvatarCanvas from '../components/AvatarCanvas.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 ---
 
@@ -13,7 +12,7 @@ import SocialLinks from '../components/SocialLinks.astro';
     </h1>
   </header>
 
-  <section class="space-y-4">
+  <section class="space-y-4 mb-8">
     <p class="italic">
       Software Engineer specializing in 3D computer vision and human-centric AI.
     </p>
@@ -41,8 +40,6 @@ import SocialLinks from '../components/SocialLinks.astro';
 
     <p>Based in Zurich, Switzerland.</p>
   </section>
-
-  <AvatarCanvas />
 
   <SocialLinks />
 </BaseLayout>
