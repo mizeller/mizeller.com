@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import SocialLinks from '../components/SocialLinks.astro';
 ---
 
 <BaseLayout title="Home">
@@ -12,7 +11,7 @@ import SocialLinks from '../components/SocialLinks.astro';
     </h1>
   </header>
 
-  <section class="space-y-4 mb-8">
+  <section class="space-y-4">
     <p class="italic">
       Forward Deployed Engineer working on AI &amp; Data Engineering in finance and reinsurance.
     </p>
@@ -43,6 +42,4 @@ import SocialLinks from '../components/SocialLinks.astro';
 
     <p>Based in Zurich, Switzerland.</p>
   </section>
-
-  <SocialLinks />
 </BaseLayout>
