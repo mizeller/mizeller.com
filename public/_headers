@@ -1,0 +1,4 @@
+/admin
+  Cache-Control: private, no-store
+/admin/*
+  Cache-Control: private, no-store

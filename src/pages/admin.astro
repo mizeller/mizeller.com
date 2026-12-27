@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+---
+
+<BaseLayout title="Admin" noindex hideLoginLink>
+  <div class="flex items-center justify-between gap-4 mb-6">
+    <div>
+      <a href="/" class="text-sm text-[var(--muted)] no-underline hover:opacity-75">
+        ← back
+      </a>
+      <h1 class="text-[2.1rem] font-semibold leading-tight tracking-tight mt-2 flex items-center">
+        <span>admin</span>
+        <ThemeToggle />
+      </h1>
+    </div>
+    <a
+      href="/cdn-cgi/access/logout?returnTo=https%3A%2F%2Fmizeller.com%2F"
+      class="text-sm text-[var(--muted)] no-underline hover:text-[var(--text)] transition-colors"
+    >
+      log out
+    </a>
+  </div>
+
+  <section class="space-y-4">
+    <p class="text-[var(--muted)]">
+      Signed in via Cloudflare Access. Any pages or routes added under
+      <code class="text-sm px-1.5 py-0.5 rounded border border-[var(--border)]">/admin</code>
+      are automatically protected by this policy.
+    </p>
+
+    <div class="pt-4">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-[var(--muted)] mb-3">
+        Quick links
+      </h2>
+      <ul class="space-y-2 list-none p-0 m-0">
+        <li>
+          <a href="https://finances.mizeller.com" target="_blank" rel="noopener noreferrer">
+            finances.mizeller.com
+          </a>
+        </li>
+        <li>
+          <a href="https://shop.mizeller.com" target="_blank" rel="noopener noreferrer">
+            shop.mizeller.com
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/mizeller/mizeller.com" target="_blank" rel="noopener noreferrer">
+            github.com/mizeller/mizeller.com
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

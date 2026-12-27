@@ -5,12 +5,16 @@ interface Props {
   title?: string;
   description?: string;
   wide?: boolean;
+  noindex?: boolean;
+  hideLoginLink?: boolean;
 }
 
 const {
   title = 'Home',
   description = 'Michel Zeller — Software Engineer specializing in 3D computer vision and human-centric AI.',
   wide = false,
+  noindex = false,
+  hideLoginLink = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://mizeller.com');
@@ -26,6 +30,7 @@ const year = new Date().getFullYear();
     <title>{title} - Michel Zeller</title>
     <meta name="description" content={description} />
     <meta name="author" content="Michel Zeller" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="canonical" href={canonicalURL} />
     <meta property="og:site_name" content="Michel Zeller" />
@@ -57,11 +62,19 @@ const year = new Date().getFullYear();
     </main>
     <footer
       class:list={[
-        'w-full mx-auto px-6 pb-8 sm:px-8 text-xs text-[var(--muted)]',
+        'w-full mx-auto px-6 pb-8 sm:px-8 text-xs text-[var(--muted)] flex items-center justify-between',
         wide ? 'max-w-[920px]' : 'max-w-[620px]',
       ]}
     >
       <p>© {year} | Michel Zeller</p>
+      {!hideLoginLink && (
+        <a
+          href="/admin"
+          class="text-[var(--muted)] no-underline hover:text-[var(--text)] transition-colors"
+        >
+          login
+        </a>
+      )}
     </footer>
   </body>
 </html>
