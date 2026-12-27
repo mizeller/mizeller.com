@@ -26,5 +26,7 @@
   toggleButton?.addEventListener('click', () => {
     const isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('darkMode', String(isDark));
+    const tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', isDark ? '#181818' : '#fafafa');
   });
 </script>
