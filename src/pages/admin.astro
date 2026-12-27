@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import TodoWidget from '../components/TodoWidget.astro';
 ---
 
 <BaseLayout title="Admin" noindex hideLoginLink>
-  <div class="flex items-center justify-between gap-4 mb-6">
+  <div class="flex items-center justify-between gap-4 mb-8">
     <div>
       <a href="/" class="text-sm text-[var(--muted)] no-underline hover:opacity-75">
         ← back
@@ -22,34 +23,27 @@ import ThemeToggle from '../components/ThemeToggle.astro';
     </a>
   </div>
 
-  <section class="space-y-4">
-    <p class="text-[var(--muted)]">
-      Signed in via Cloudflare Access. Any pages or routes added under
-      <code class="text-sm px-1.5 py-0.5 rounded border border-[var(--border)]">/admin</code>
-      are automatically protected by this policy.
-    </p>
+  <div class="space-y-10">
+    <TodoWidget />
 
-    <div class="pt-4">
-      <h2 class="text-sm font-semibold uppercase tracking-wider text-[var(--muted)] mb-3">
+    <section aria-labelledby="links-heading" class="pt-2">
+      <h2
+        id="links-heading"
+        class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-3"
+      >
         Quick links
       </h2>
-      <ul class="space-y-2 list-none p-0 m-0">
-        <li>
-          <a href="https://finances.mizeller.com" target="_blank" rel="noopener noreferrer">
-            finances.mizeller.com
-          </a>
-        </li>
-        <li>
-          <a href="https://shop.mizeller.com" target="_blank" rel="noopener noreferrer">
-            shop.mizeller.com
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/mizeller/mizeller.com" target="_blank" rel="noopener noreferrer">
-            github.com/mizeller/mizeller.com
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <a href="https://finances.mizeller.com" target="_blank" rel="noopener noreferrer">
+          finances
+        </a>
+        <a href="https://shop.mizeller.com" target="_blank" rel="noopener noreferrer">
+          shop
+        </a>
+        <a href="https://github.com/mizeller/mizeller.com" target="_blank" rel="noopener noreferrer">
+          repo
+        </a>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

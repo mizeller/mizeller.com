@@ -1,11 +1,27 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "mizeller-com",
-  "compatibility_date": "2026-12-25",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/admin/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mizeller-hub",
+      "database_id": "494a2e63-ef1d-4313-9f82-427bf61d13f9",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://tight-hill-9619.cloudflareaccess.com",
+    "ACCESS_AUD": "69c88b606a71619d2dcb28c1f34ca39ace796a65011ca009c4ee6a2a40c5afac"
   },
   "routes": [
     {
